@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="매일신문 창간 80주년 기념 퀴즈">
+<meta property="og:description" content="80년의 기록, 당신은 얼마나 알고 있나요? 15문제에 도전하세요!">
+<meta property="og:image" content="cover.jpg">
+<meta property="og:type" content="website">
+<title>매일신문 창간 80주년 기념 퀴즈</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+  :root{
+    --ink:#1a1a1a;
+    --navy:#152238;
+    --navy2:#22355a;
+    --red:#b71c1c;
+    --red2:#8e1414;
+    --gold:#c9a227;
+    --paper:#f4efe4;
+    --paper2:#ede5d3;
+    --line:#d7ccb4;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans KR',sans-serif;
+    background:
+      radial-gradient(circle at 20% -10%, #fbf7ee 0%, transparent 55%),
+      radial-gradient(circle at 100% 0%, #efe6d2 0%, transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;justify-content:center;
+    padding:16px;
+  }
+  .wrap{width:100%;max-width:560px;}
+
+  /* Newspaper masthead */
+  .masthead{
+    text-align:center;
+    border-bottom:3px double var(--navy);
+    padding-bottom:10px;margin-bottom:4px;
+  }
+  .top-rule{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10.5px;letter-spacing:.5px;color:#6b5f47;
+    border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:8px;
+    font-weight:500;
+  }
+  .badge80{
+    display:inline-block;background:var(--red);color:#fff;
+    font-weight:900;border-radius:20px;padding:3px 11px;font-size:11px;letter-spacing:.5px;
+  }
+  .title{
+    font-family:'Noto Serif KR',serif;font-weight:900;
+    color:var(--navy);font-size:40px;line-height:1;margin:2px 0 4px;
+    letter-spacing:-1px;
+  }
+  .subtitle{
+    font-family:'Noto Serif KR',serif;font-size:13px;color:#4a4132;font-weight:600;
+    letter-spacing:2px;
+  }
+
+  .card{
+    background:linear-gradient(180deg,#fffdf8,#f7f1e6);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(21,34,56,.10), 0 2px 0 #fff inset;
+    padding:22px;margin-top:16px;
+  }
+
+  /* Intro */
+  .intro-lead{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:700;color:var(--navy);line-height:1.4;margin:2px 0 10px;}
+  .intro-desc{font-size:14px;line-height:1.7;color:#4a4132;}
+  .rules{list-style:none;padding:0;margin:16px 0 6px;}
+  .rules li{
+    display:flex;gap:9px;align-items:flex-start;
+    font-size:13.5px;color:#3a3427;padding:7px 0;border-bottom:1px dashed var(--line);
+  }
+  .rules li:last-child{border-bottom:none;}
+  .rules b{color:var(--red);}
+  .num-chip{
+    flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+    background:var(--navy);color:#fff;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+
+  .btn{
+    display:block;width:100%;border:none;cursor:pointer;
+    font-family:'Noto Sans KR',sans-serif;font-weight:900;
+    border-radius:11px;padding:16px;font-size:16px;letter-spacing:.5px;
+    transition:transform .08s ease, box-shadow .2s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(180deg,var(--red),var(--red2));color:#fff;
+    box-shadow:0 6px 16px rgba(183,28,28,.35);margin-top:18px;
+  }
+  .btn-primary:active{transform:translateY(2px);box-shadow:0 2px 8px rgba(183,28,28,.35);}
+  .btn-ghost{
+    background:transparent;color:var(--navy);border:2px solid var(--navy);
+    margin-top:10px;
+  }
+  .btn-ghost:active{transform:translateY(2px);}
+
+  /* Quiz */
+  .qbar{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .progress-track{flex:1;height:9px;background:#e3d8c1;border-radius:6px;overflow:hidden;}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .35s ease;border-radius:6px;}
+  .qcount{font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap;}
+  .score-pill{font-size:12px;font-weight:700;color:var(--red);background:#fbe9e9;border-radius:20px;padding:3px 9px;white-space:nowrap;}
+
+  .q-cat{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1px;
+    color:#fff;background:var(--navy2);border-radius:5px;padding:3px 9px;margin-bottom:12px;
+  }
+  .q-cat.special{background:var(--red);}
+  .q-text{
+    font-family:'Noto Serif KR',serif;font-weight:700;font-size:20px;line-height:1.45;
+    color:var(--ink);margin:0 0 20px;min-height:58px;
+  }
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{
+    text-align:left;border:1.5px solid var(--line);background:#fffdf7;
+    border-radius:10px;padding:14px 15px;font-size:15px;font-weight:500;color:var(--ink);
+    cursor:pointer;transition:all .12s ease;display:flex;gap:11px;align-items:center;
+    font-family:'Noto Sans KR',sans-serif;
+  }
+  .opt:active{transform:scale(.99);}
+  .opt .mark{
+    flex:0 0 auto;width:26px;height:26px;border-radius:7px;background:#efe7d4;
+    display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--navy);font-size:14px;
+  }
+  .opt.correct{border-color:#2e7d32;background:#eaf6ea;color:#1b5e20;font-weight:700;}
+  .opt.correct .mark{background:#2e7d32;color:#fff;}
+  .opt.wrong{border-color:var(--red);background:#fbeaea;color:var(--red2);font-weight:700;}
+  .opt.wrong .mark{background:var(--red);color:#fff;}
+  .opt.disabled{cursor:default;opacity:.85;}
+  .opt.dim{opacity:.5;}
+
+  .explain{
+    margin-top:16px;background:#fbf6ea;border-left:4px solid var(--gold);
+    border-radius:0 8px 8px 0;padding:12px 14px;font-size:13.5px;line-height:1.6;color:#4a4132;
+    display:none;
+  }
+  .explain.show{display:block;animation:fade .3s ease;}
+  .explain b{color:var(--navy);}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .next-wrap{margin-top:16px;display:none;}
+  .next-wrap.show{display:block;}
+
+  /* Result */
+  .result-badge{
+    font-family:'Noto Serif KR',serif;font-weight:900;font-size:15px;letter-spacing:1px;
+    color:var(--red);text-align:center;
+  }
+  .result-score{
+    font-family:'Noto Serif KR',serif;font-weight:900;font-size:64px;color:var(--navy);
+    text-align:center;line-height:1;margin:6px 0;
+  }
+  .result-score small{font-size:24px;color:#8a7d63;}
+  .result-title{font-family:'Noto Serif KR',serif;font-weight:800;font-size:22px;color:var(--ink);text-align:center;margin:10px 0 4px;}
+  .result-desc{font-size:14px;line-height:1.7;color:#4a4132;text-align:center;}
+  .rank-line{text-align:center;margin:14px 0;}
+  .rank-line .stars{font-size:24px;letter-spacing:3px;color:var(--gold);}
+
+  .foot{
+    text-align:center;font-size:11px;color:#8a7d63;margin-top:18px;line-height:1.6;
+  }
+  .foot b{color:var(--navy);}
+
+  .emoji-grid{font-size:18px;letter-spacing:2px;text-align:center;margin:8px 0;}
+
+  /* Thank-you */
+  .thanks{margin:14px 0 6px;}
+  .thanks p{font-size:14px;line-height:1.8;color:#4a4132;margin:0 0 10px;}
+  .thanks b{color:var(--navy);}
+  .thanks-sign{font-family:'Noto Serif KR',serif;font-weight:700;color:var(--navy);text-align:right;font-size:14px;}
+  .enjoy{
+    text-align:center;font-family:'Noto Serif KR',serif;font-weight:800;
+    color:var(--red);font-size:17px;margin:16px 0 4px;letter-spacing:.5px;
+  }
+
+  /* Homepage banner */
+  .site-banner{
+    display:flex;align-items:center;gap:12px;
+    margin-top:14px;text-decoration:none;
+    background:linear-gradient(180deg,var(--navy),var(--navy2));
+    border-radius:12px;padding:14px 16px;
+    box-shadow:0 6px 16px rgba(21,34,56,.28);
+    transition:transform .08s ease;
+  }
+  .site-banner:active{transform:translateY(2px);}
+  .site-banner .bmast{
+    font-family:'Noto Serif KR',serif;font-weight:900;color:#fff;font-size:22px;
+    flex:0 0 auto;letter-spacing:-.5px;
+  }
+  .site-banner .btxt{flex:1;color:#e8e2d2;}
+  .site-banner .btxt strong{display:block;color:#fff;font-size:14px;font-weight:700;}
+  .site-banner .btxt span{font-size:11.5px;color:#c9bfa6;}
+  .site-banner .bgo{
+    flex:0 0 auto;background:var(--gold);color:var(--navy);
+    font-weight:900;font-size:12.5px;border-radius:20px;padding:7px 13px;white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="top-rule">
+      <span id="todayDate">大邱·慶北</span>
+      <span class="badge80">창간 80주년</span>
+      <span>1946 ~ 2026</span>
+    </div>
+    <div class="title">每日新聞</div>
+    <div class="subtitle">80주년 기념 독자 퀴즈</div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="card" id="screenIntro">
+    <div class="intro-lead">80년의 기록,<br>당신은 얼마나 알고 있나요?</div>
+    <div class="intro-desc">
+      1946년 남선경제신문으로 첫 호를 낸 그날부터 오늘까지 —
+      매일신문의 역사와 대구·경북 이야기를 담은 퀴즈입니다.
+    </div>
+    <div class="thanks">
+      <p>지난 80년, 매일신문은 대구·경북 독자 여러분과 함께 울고 웃으며 이 자리에 섰습니다.
+      한 자 한 자에 담긴 것은 결국 여러분의 성원이었습니다.</p>
+      <p>변함없는 사랑에 깊이 감사드리며, 앞으로도 <b>지역과 함께 성장하는 언론</b>으로 100년을 향해 나아가겠습니다.</p>
+      <p class="thanks-sign">— 每日新聞 임직원 일동 드림</p>
+    </div>
+    <div class="enjoy">🎉 게임, 재밌게 즐겨 주세요!</div>
+    <button class="btn btn-primary" onclick="startQuiz()">퀴즈 시작하기 &nbsp;›</button>
+
+    <a class="site-banner" href="https://www.imaeil.com" target="_blank" rel="noopener">
+      <span class="bmast">每日</span>
+      <span class="btxt"><strong>매일신문 홈페이지 바로가기</strong><span>대구·경북의 오늘, imaeil.com에서 만나세요</span></span>
+      <span class="bgo">방문하기 ›</span>
+    </a>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card" id="screenQuiz" style="display:none;">
+    <div class="qbar">
+      <span class="qcount" id="qCount">1 / 15</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="score-pill" id="scorePill">0점</span>
+    </div>
+    <span class="q-cat" id="qCat">역사</span>
+    <p class="q-text" id="qText">문제</p>
+    <div class="opts" id="opts"></div>
+    <div class="explain" id="explain"></div>
+    <div class="next-wrap" id="nextWrap">
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">다음 문제 &nbsp;›</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card" id="screenResult" style="display:none;">
+    <div class="result-badge">━ 채점 결과 ━</div>
+    <div class="result-score" id="resScore">0<small>/15</small></div>
+    <div class="rank-line"><div class="stars" id="resStars"></div></div>
+    <div class="result-title" id="resTitle"></div>
+    <div class="result-desc" id="resDesc"></div>
+    <div class="emoji-grid" id="resEmoji"></div>
+    <button class="btn btn-primary" onclick="shareResult()">📤 결과 공유하기</button>
+    <button class="btn btn-ghost" onclick="restart()">다시 도전하기</button>
+
+    <a class="site-banner" href="https://www.imaeil.com" target="_blank" rel="noopener">
+      <span class="bmast">每日</span>
+      <span class="btxt"><strong>매일신문 홈페이지 바로가기</strong><span>대구·경북의 오늘, imaeil.com에서 만나세요</span></span>
+      <span class="bgo">방문하기 ›</span>
+    </a>
+
+    <div class="foot">
+      每日新聞 창간 <b>80주년</b> 기념 · 1946–2026<br>
+      땀과 사랑으로 겨레의 빛이 되리
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ─────────────────────────────────────────────
+   매일신문 80주년 퀴즈 · 100문제 은행
+   각 문항: { c:카테고리, q:질문, o:[보기4], a:정답인덱스, e:해설 }
+   특수문항(잘생긴 기자): as[] = 복수 정답 인덱스, always:true
+   ───────────────────────────────────────────── */
+
+const SPECIAL = {
+  c:"스페셜", q:"매일신문에서 가장 잘생긴 기자는?",
+  o:["장성혁","이재협","아직 못 정함","전원 공동 수상"],
+  as:[0], always:true,
+  e:"공식 정답은 <b>장성혁</b>! 이견은 접수하지 않습니다 😎 (창간 80주년 특별 문항)"
+};
+
+const BANK = [
+  // ── 매일신문 역사 ──
+  {c:"역사",q:"매일신문은 몇 년에 창간되었나요?",o:["1946년","1920년","1960년","1988년"],a:0,e:"1946년 3월 1일 '남선경제신문'으로 창간했습니다. 2026년이 창간 80주년입니다."},
+  {c:"역사",q:"창간 당시 매일신문의 제호(신문 이름)는?",o:["남선경제신문","대구일보","영남일보","경북매일"],a:0,e:"1946년 '남선경제신문(南鮮經濟新聞)'으로 출발했습니다."},
+  {c:"역사",q:"매일신문의 창간일은 무슨 날과 겹치나요?",o:["3·1절","광복절","개천절","한글날"],a:0,e:"1946년 3월 1일, 3·1절에 창간했습니다."},
+  {c:"역사",q:"2026년은 매일신문 창간 몇 주년인가요?",o:["80주년","70주년","100주년","60주년"],a:0,e:"1946년 창간이므로 2026년이 80주년입니다."},
+  {c:"역사",q:"매일신문 본사가 있는 대구의 구는?",o:["중구","수성구","동구","달서구"],a:0,e:"대구 중구 계산동2가에 본사가 있습니다."},
+  {c:"역사",q:"매일신문 본사 바로 옆에 있는 유서 깊은 성당은?",o:["계산성당","명동성당","전동성당","약현성당"],a:0,e:"대구 중구의 계산성당 바로 옆에 사옥이 있습니다."},
+  {c:"역사",q:"매일신문이 석간에서 조간으로 전환한 해는?",o:["2015년","2005년","1997년","2022년"],a:0,e:"2015년 1월 1일부터 조간으로 전환했습니다."},
+  {c:"역사",q:"매일신문의 사시(社是)는?",o:["땀과 사랑으로 겨레의 빛이 되리","불편부당","정론직필 만대","진실을 향한 열정"],a:0,e:"'땀과 사랑으로 겨레의 빛이 되리'가 매일신문의 사시입니다."},
+  {c:"역사",q:"1955년 매일신문 필화 사건을 부른 유명한 사설의 제목은?",o:["학도를 도구로 이용하지 말라","우리는 왜 싸우는가","정부는 각성하라","자유를 달라"],a:0,e:"주필 최석채의 '학도를 도구로 이용하지 말라' 사설이 계기였습니다."},
+  {c:"역사",q:"1955년 그 사설을 집필한 주필은?",o:["최석채","장기려","송건호","리영희"],a:0,e:"최석채 주필이 집필했고, 이 사설로 신문사가 테러를 당했습니다."},
+  {c:"역사",q:"1955년 그 사설 때문에 매일신문사에 벌어진 일은?",o:["정치 깡패의 신문사 습격","정간 처분","사장 구속","윤전기 압류"],a:0,e:"자유당 측이 고용한 정치 깡패들이 신문사를 습격한 '대구매일신문 피습 사건'이 벌어졌습니다."},
+  {c:"역사",q:"매일신문이 선봉에 섰던 1960년 대구 학생 시위는?",o:["2·28 대구 학생의거","3·15 의거","6·10 만세","광주 학생운동"],a:0,e:"1960년 2·28 대구 학생의거의 선봉에 섰습니다."},
+  {c:"역사",q:"2·28 대구 학생의거는 어떤 혁명의 도화선이 되었나요?",o:["4·19 혁명","6월 항쟁","부마항쟁","5·18"],a:0,e:"2·28 의거는 4·19 혁명의 기폭제가 되었습니다."},
+  {c:"역사",q:"1980년 언론통폐합 때 매일신문이 인수했던 신문은?",o:["영남일보","대구일보","경북일보","조선일보"],a:0,e:"1980년 언론통폐합으로 영남일보를 인수했다가, 1989년 다시 분리·복간했습니다."},
+  {c:"역사",q:"매일신문을 오랫동안 운영했던 종교 재단은?",o:["천주교 대구대교구","조계종","대한성공회","기독교대한감리회"],a:0,e:"1950년 천주교 대구대교구 유지재단이 인수해 오랫동안 운영했습니다."},
+  {c:"역사",q:"2022년 매일신문을 인수한 기업은?",o:["코리아와이드(경북고속)","삼성","포스코","현대"],a:0,e:"2022년 고속버스 운수기업 계열인 코리아와이드에 매각됐습니다."},
+  {c:"역사",q:"매일신문이 1995년 지방지 최초로 개설한 것은?",o:["인터넷 홈페이지","라디오 방송","위성 지국","조간 발행"],a:0,e:"1995년 지방지 최초로 인터넷 홈페이지를 개설했습니다."},
+  {c:"역사",q:"매일신문이 제호를 한글로 바꾸고 전면 가로쓰기를 시행한 해는?",o:["1997년","1988년","2001년","2010년"],a:0,e:"1997년 한글 제호 표기와 전면 가로쓰기를 시행했습니다."},
+  {c:"역사",q:"매일신문 사옥 안에 함께 입주해 있는 방송 매체는?",o:["대구가톨릭평화방송","대구MBC","TBC","KBS대구"],a:0,e:"사옥 내에 대구가톨릭평화방송(cpbc)이 있습니다."},
+  {c:"역사",q:"매일신문의 공식 인터넷 뉴스 사이트 주소는?",o:["imaeil.com","maeil.com","dgnews.com","tknews.com"],a:0,e:"매일신문의 인터넷 사이트는 imaeil.com 입니다."},
+  {c:"역사",q:"매일신문이 가입해 있는 지방신문 협의체는?",o:["한국지방신문협회","전국언론노조","신문협회 중앙회","지역방송협회"],a:0,e:"한국지방신문협회(한신협)에 가입되어 있습니다."},
+  {c:"역사",q:"매일신문의 지역 제휴 종합편성채널은?",o:["채널A","JTBC","TV조선","MBN"],a:0,e:"동아일보 계열 채널A의 지역 제휴사입니다."},
+  {c:"역사",q:"매일신문 유튜브의 대표 경제 프로그램(현재 독립 채널)은?",o:["머니뭐니","경제콕콕","돈워리","머니타임"],a:0,e:"'머니뭐니'는 인기 속에 별도 채널로 독립 운영되고 있습니다."},
+  {c:"역사",q:"매일신문과 오랜 세월 지역을 함께해 온 프로야구단은?",o:["삼성 라이온즈","롯데 자이언츠","기아 타이거즈","한화 이글스"],a:0,e:"대구를 연고로 한 삼성 라이온즈와 지역의 역사를 함께해 왔습니다."},
+  {c:"역사",q:"창간 초기 '남선경제신문'에서 '남선(南鮮)'이 뜻하는 것은?",o:["남조선(남쪽 조선)","좋은 배(船)","남쪽의 신선함","남해안"],a:0,e:"'남선'은 남조선의 준말로, 당시엔 '조선'이 흔히 쓰였습니다."},
+  {c:"역사",q:"매일신문은 대구·경북 지역에서 어떤 위상의 신문인가요?",o:["최대 지역 일간지","무가지","주간지","경제 전문지"],a:0,e:"대구·경북을 대표하는 최대 지역 일간지입니다."},
+  {c:"역사",q:"매일신문이 발행되지 않는 요일은?",o:["일요일","토요일","월요일","수요일"],a:0,e:"일요일에는 신문을 발행하지 않습니다."},
+  {c:"역사",q:"창간 이후 매일신문의 제호가 여러 번 바뀐 이름이 아닌 것은?",o:["동아매일","대구매일신문","대구매일","매일신문"],a:0,e:"'남선경제 → 대구매일신문 → 매일신문' 등으로 바뀌었지만 '동아매일'은 없었습니다."},
+  {c:"역사",q:"매일신문 본사가 위치한 대구 원도심의 골목 문화 명소와 가까운 것은?",o:["약령시·근대골목","서문시장 큰장","동성로 로데오","수성못"],a:0,e:"약령시와 근대골목 등 대구 근대역사 명소가 본사 주변에 모여 있습니다."},
+  {c:"역사",q:"매일신문이 디지털 전환에서 크게 성장시킨 플랫폼은?",o:["유튜브","팟캐스트","블로그","라디오"],a:0,e:"유튜브 채널을 통해 지역 언론의 디지털 확장 사례로 꼽힙니다."},
+
+  // ── 대구·경북 상식 ──
+  {c:"지역",q:"대구광역시의 행정구역상 '군'에 해당하는 곳은?",o:["달성군","수성구","북구","서구"],a:0,e:"대구에서 유일한 군은 달성군입니다."},
+  {c:"지역",q:"대구를 대표하는 여름 축제이자 '한증막 더위'로 유명한 별칭은?",o:["대프리카","대사막","대열도","대열대"],a:0,e:"대구의 폭염을 빗대 '대프리카(대구+아프리카)'라 부릅니다."},
+  {c:"지역",q:"대구 도심에 있는 유명한 전통 한약재 시장은?",o:["약령시","가락시장","자갈치시장","남대문시장"],a:0,e:"대구 약령시는 조선시대부터 이어진 대표적 한약재 시장입니다."},
+  {c:"지역",q:"경북 경주에 있는 신라의 대표적 석굴 사원은?",o:["석굴암","해인사","부석사","통도사"],a:0,e:"경주 토함산의 석굴암은 신라 불교예술의 걸작입니다."},
+  {c:"지역",q:"대구의 대표적인 도심 재래시장은?",o:["서문시장","광장시장","중앙시장","모란시장"],a:0,e:"서문시장은 대구 최대 규모의 전통시장입니다."},
+  {c:"지역",q:"경북 안동을 대표하는 전통 탈춤 문화재는?",o:["하회별신굿탈놀이","봉산탈춤","양주별산대","고성오광대"],a:0,e:"안동 하회마을의 하회별신굿탈놀이가 유명합니다."},
+  {c:"지역",q:"대구 앞산·팔공산과 함께 대구를 감싸는 산이 아닌 것은?",o:["지리산","비슬산","팔공산","앞산"],a:0,e:"지리산은 전라·경남권 산으로 대구를 감싸는 산이 아닙니다."},
+  {c:"지역",q:"경북 포항을 상징하는 대표 산업은?",o:["철강(제철)","반도체","조선","자동차"],a:0,e:"포항은 포스코를 중심으로 한 철강 산업 도시입니다."},
+  {c:"지역",q:"경북 구미가 대표하는 산업 분야는?",o:["전자·IT","수산업","관광","섬유 원단만"],a:0,e:"구미는 전자·IT 산업단지로 유명합니다."},
+  {c:"지역",q:"대구를 대표하는 프로축구단은?",o:["대구FC","전북 현대","울산HD","포항 스틸러스"],a:0,e:"대구FC는 대구를 연고로 하는 K리그 구단입니다."},
+  {c:"지역",q:"경북 안동의 대표 향토음식은?",o:["안동찜닭","춘천닭갈비","전주비빔밥","수원갈비"],a:0,e:"안동찜닭은 안동을 대표하는 향토음식입니다."},
+  {c:"지역",q:"대구 근대골목에 남아 있는 시인 이상화의 고택과 관련된 이 시인은?",o:["이상화","김소월","윤동주","한용운"],a:0,e:"'빼앗긴 들에도 봄은 오는가'의 이상화 고택이 대구 근대골목에 있습니다."},
+  {c:"지역",q:"경북 영주에 있는 우리나라 최고(最古)의 목조건축으로 유명한 사찰은?",o:["부석사","불국사","송광사","화엄사"],a:0,e:"영주 부석사 무량수전은 대표적 고려 목조건축입니다."},
+  {c:"지역",q:"대구를 상징하는 대표 꽃은?",o:["목련","장미","벚꽃","해바라기"],a:0,e:"대구의 시화(市花)는 목련입니다."},
+  {c:"지역",q:"경북 울릉군에 속하며 대한민국 최동단인 섬은?",o:["독도","마라도","가거도","백령도"],a:0,e:"독도는 경북 울릉군에 속한 대한민국 최동단 섬입니다."},
+  {c:"지역",q:"대구 도심을 남북으로 가로지르는 대표 하천은?",o:["신천","한강","금호강만","낙동강 본류"],a:0,e:"신천은 대구 도심을 가로지르는 대표 하천입니다."},
+  {c:"지역",q:"대구 도심에 위치한 유서 깊은 대학 병원·의료 거점 지역 이미지의 별칭은?",o:["메디시티 대구","실리콘밸리","테크노폴리스만","월스트리트"],a:0,e:"대구는 의료산업 육성을 내세워 '메디시티 대구'를 표방합니다."},
+  {c:"지역",q:"경북도청이 2016년 이전한 새로운 소재지는?",o:["안동·예천","포항","경주","김천"],a:0,e:"경북도청은 2016년 안동·예천 신도시로 이전했습니다."},
+  {c:"지역",q:"대구를 대표하는 프로야구단 삼성 라이온즈의 현재 홈구장은?",o:["대구삼성라이온즈파크","시민운동장","고척돔","사직구장"],a:0,e:"대구삼성라이온즈파크가 삼성의 홈구장입니다."},
+  {c:"지역",q:"경북 문경이 옛길로 유명한 고개는?",o:["문경새재","죽령","한계령","미시령"],a:0,e:"문경새재(조령)는 영남과 한양을 잇던 대표 옛길입니다."},
+  {c:"지역",q:"대구의 대표적 도심 공원으로, 치맥페스티벌이 열리는 곳은?",o:["두류공원","서울숲","올림픽공원","보라매공원"],a:0,e:"두류공원은 대구 치맥페스티벌 등 대형 행사가 열리는 도심 공원입니다."},
+  {c:"지역",q:"경북 청도에서 매년 봄에 열리는 대표 축제는?",o:["청도 소싸움 축제","머드축제","나비축제","산천어축제"],a:0,e:"청도는 전통 소싸움 축제로 유명합니다."},
+  {c:"지역",q:"대구·경북을 아우르는 지역 약칭으로 흔히 쓰이는 말은?",o:["TK","PK","호남","충청"],a:0,e:"대구(Taegu)·경북(Kyeongbuk)을 묶어 흔히 'TK'라 부릅니다."},
+  {c:"지역",q:"대구의 대표 번화가로 젊은이들이 많이 찾는 거리는?",o:["동성로","명동","가로수길","경리단길"],a:0,e:"동성로는 대구 최대 번화가입니다."},
+  {c:"지역",q:"경북 경주가 옛 수도였던 나라는?",o:["신라","백제","고구려","가야"],a:0,e:"경주는 신라 천 년의 수도였습니다."},
+
+  // ── 언론·신문 상식 ──
+  {c:"언론",q:"아침에 발행되는 신문을 부르는 말은?",o:["조간","석간","월간","주간"],a:0,e:"아침에 나오면 조간, 저녁에 나오면 석간입니다."},
+  {c:"언론",q:"저녁에 발행되는 신문을 부르는 말은?",o:["석간","조간","일간","계간"],a:0,e:"석간은 저녁에 발행되는 신문입니다."},
+  {c:"언론",q:"신문 1면 맨 위, 신문 이름이 적힌 부분을 뜻하는 말은?",o:["제호","사설","가판","윤전"],a:0,e:"신문 이름이 적힌 부분을 '제호'라고 합니다."},
+  {c:"언론",q:"신문사의 공식 의견을 담아 논설위원이 쓰는 글은?",o:["사설","기사","광고","부고"],a:0,e:"사설은 신문사의 공식 견해를 담은 글입니다."},
+  {c:"언론",q:"기사에서 사건의 핵심을 압축한 첫 문장·문단을 뜻하는 말은?",o:["리드","엔딩","캡션","헤드"],a:0,e:"기사 첫머리에 핵심을 요약한 부분을 리드(lead)라고 합니다."},
+  {c:"언론",q:"기사 맨 위에 크게 다는 제목을 뜻하는 말은?",o:["헤드라인","바이라인","데드라인","타임라인"],a:0,e:"헤드라인은 기사의 큰 제목입니다."},
+  {c:"언론",q:"기자 이름을 표기하는 부분을 뜻하는 말은?",o:["바이라인","헤드라인","데드라인","스카이라인"],a:0,e:"기사에 기자 이름을 밝히는 부분을 바이라인(byline)이라 합니다."},
+  {c:"언론",q:"기사 마감 시간을 뜻하는 말은?",o:["데드라인","리드라인","핫라인","가이드라인"],a:0,e:"마감 시간을 데드라인(deadline)이라고 합니다."},
+  {c:"언론",q:"사진 아래 붙는 설명 글을 뜻하는 말은?",o:["캡션","헤드","리드","칼럼"],a:0,e:"사진·그림 아래 설명 글을 캡션(caption)이라 합니다."},
+  {c:"언론",q:"신문을 인쇄하는 대형 인쇄기를 뜻하는 말은?",o:["윤전기","복사기","현상기","제본기"],a:0,e:"신문을 대량 인쇄하는 기계를 윤전기라고 합니다."},
+  {c:"언론",q:"특정 분야에 대해 필자가 고정적으로 쓰는 논평 글은?",o:["칼럼","속보","광고","부고"],a:0,e:"고정 필진이 쓰는 논평 글을 칼럼이라 합니다."},
+  {c:"언론",q:"다른 매체보다 먼저 단독으로 보도하는 기사를 뜻하는 말은?",o:["특종(스쿠프)","오보","해프닝","가십"],a:0,e:"단독·최초 보도를 특종, 영어로 스쿠프(scoop)라 합니다."},
+  {c:"언론",q:"사실과 다르게 잘못 보도된 기사를 뜻하는 말은?",o:["오보","특종","사설","호외"],a:0,e:"잘못 보도된 기사를 오보라고 합니다."},
+  {c:"언론",q:"중대한 사건이 터졌을 때 정규 발행 외에 급히 찍어 배포하는 신문은?",o:["호외","가판","증면","별지"],a:0,e:"긴급 사안에 임시로 발행하는 것을 호외라 합니다."},
+  {c:"언론",q:"신문 지면에서 광고가 아닌, 취재·보도로 채워지는 부분을 뜻하는 말은?",o:["편집면(기사면)","전면광고","돌출광고","협찬면"],a:0,e:"취재·보도로 채워진 지면을 기사면(편집면)이라 합니다."},
+  {c:"언론",q:"신문의 신뢰성을 지탱하는 취재 원칙으로 가장 알맞은 것은?",o:["사실 확인(팩트체크)","추측 보도","익명 유포","베껴 쓰기"],a:0,e:"사실 확인(팩트체크)은 저널리즘의 기본 원칙입니다."},
+  {c:"언론",q:"독자의 의견을 신문에 싣는 지면을 흔히 무엇이라 하나요?",o:["독자투고","연예면","스포츠면","증권면"],a:0,e:"독자가 보내온 글을 싣는 지면을 독자투고라 합니다."},
+  {c:"언론",q:"언론이 권력을 감시하는 역할을 비유해 흔히 부르는 말은?",o:["제4부(감시견)","제1부","입법부","행정부"],a:0,e:"언론은 흔히 권력을 감시하는 '제4부' 또는 감시견(watchdog)으로 불립니다."},
+  {c:"언론",q:"기사 작성에서 흔히 강조되는 '육하원칙'에 포함되지 않는 것은?",o:["얼마에","누가","언제","어디서"],a:0,e:"육하원칙은 누가·언제·어디서·무엇을·어떻게·왜입니다. '얼마에'는 포함되지 않습니다."},
+  {c:"언론",q:"신문·방송을 아우르는 대중 전달 매체를 통칭하는 말은?",o:["매스미디어","소셜클럽","포털검색","오프라인"],a:0,e:"대중 전달 매체를 매스미디어(mass media)라 합니다."},
+
+  // ── 센스·재미 ──
+  {c:"센스",q:"매일신문 창간 80주년, 이 신문의 나이를 사람으로 치면?",o:["산수(傘壽)","약관","불혹","이순"],a:0,e:"80세를 뜻하는 말이 '산수(傘壽)'입니다. 80주년과 딱 맞죠."},
+  {c:"센스",q:"'每日新聞'을 한글로 바르게 읽으면?",o:["매일신문","매일신보","마이니치","일일신문"],a:0,e:"每日新聞은 '매일신문'으로 읽습니다."},
+  {c:"센스",q:"매일신문 사시 '땀과 사랑으로 겨레의 빛이 되리'에서 강조하는 두 가지는?",o:["땀과 사랑","돈과 명예","힘과 속도","꿈과 낭만"],a:0,e:"'땀과 사랑'을 강조하는 사시입니다."},
+  {c:"센스",q:"신문 구독자가 매일 아침 가장 먼저 만나는 것은?",o:["1면 헤드라인","마지막 광고","부고면","일기예보만"],a:0,e:"보통 1면 헤드라인을 가장 먼저 보게 됩니다."},
+  {c:"센스",q:"80년 동안 매일신문이 하루도 거르지 않고 해온 일은?",o:["뉴스를 전하는 일","광고만 싣기","휴간","제호 바꾸기"],a:0,e:"80년간 지역의 뉴스를 전해 온 것이 매일신문의 본령입니다."},
+  {c:"센스",q:"'매일'신문이라는 이름에 담긴 의미로 가장 어울리는 것은?",o:["날마다 독자와 함께","한 달에 한 번","특별한 날만","비정기 발행"],a:0,e:"'매일' 독자와 함께한다는 의미가 잘 어울립니다."},
+  {c:"센스",q:"신문사에서 '마감'이라는 말을 들으면 기자의 심정은?",o:["가슴이 철렁 😱","여유만만 😌","무관심 😐","졸림 😴"],a:0,e:"데드라인은 언제나 기자의 심장을 뛰게 하죠."},
+  {c:"센스",q:"창간 80주년을 맞은 매일신문에게 어울리는 축하 인사는?",o:["100년, 200년 힘차게!","이제 그만!","조용히 넘어가자","광고나 하자"],a:0,e:"80년을 넘어 100년, 200년으로 향하길 응원합니다!"},
+
+  // ── 추가: 매일신문·지역·언론 ──
+  {c:"역사",q:"매일신문 창간 연도(1946년)에 우리나라는 어떤 시기였나요?",o:["광복 직후","일제강점기","6·25 전쟁 중","IMF 시기"],a:0,e:"1946년은 1945년 광복 직후의 격동기였습니다."},
+  {c:"역사",q:"매일신문이 여러 제호를 거쳐 최종적으로 정착한 이름은?",o:["매일신문","대구매일","남선경제","영남매일"],a:0,e:"1988년 '매일신문'으로 환원해 현재에 이르고 있습니다."},
+  {c:"역사",q:"매일신문 지면에서 신문사의 논조를 이끄는 부서는?",o:["논설위원실","광고국","총무국","윤전실"],a:0,e:"논설위원실이 사설 등 신문의 논조를 담당합니다."},
+  {c:"역사",q:"매일신문이 발행하는 기본 형태는?",o:["종합 일간지","경제 전문지","연예 주간지","무료 정보지"],a:0,e:"매일신문은 대구·경북의 종합 일간지입니다."},
+  {c:"지역",q:"대구를 대표하는 근대건축·선교 유적이 모여 있는 언덕 이름은?",o:["청라언덕","남산","성북동","해방촌"],a:0,e:"청라언덕은 대구 근대 선교 유적이 모인 명소로 노래로도 유명합니다."},
+  {c:"지역",q:"대구의 전통 여름 별미로 손꼽히는 음식은?",o:["막창","냉면 원조","평양온반","춘천막국수"],a:0,e:"대구 막창은 지역을 대표하는 별미입니다."},
+  {c:"지역",q:"경북 성주가 전국 생산량 1위를 자랑하는 과채는?",o:["참외","사과","포도","배"],a:0,e:"성주는 국내 최대 참외 산지입니다."},
+  {c:"지역",q:"경북 영덕·울진이 유명한 겨울 수산물은?",o:["대게","고등어","오징어 젓갈","전복만"],a:0,e:"영덕·울진 대게는 겨울철 대표 별미입니다."},
+  {c:"지역",q:"대구를 관통해 흐르며 낙동강으로 합류하는 큰 강은?",o:["금호강","섬진강","영산강","임진강"],a:0,e:"금호강은 대구를 관통해 낙동강에 합류합니다."},
+  {c:"지역",q:"경북 김천을 지나는 주요 교통 요지로서의 특징은?",o:["경부선 철도 요충지","항구도시","국경도시","섬 지역"],a:0,e:"김천은 예로부터 경부선 철도의 교통 요충지입니다."},
+  {c:"언론",q:"신문·방송에 실린 내용을 정정하도록 요구하는 제도는?",o:["정정보도청구","불매운동","리콜","청원"],a:0,e:"잘못된 보도에 대해 정정을 요구하는 제도가 정정보도청구입니다."},
+  {c:"언론",q:"기자가 현장에 나가 직접 확인·취재하는 활동을 뜻하는 말은?",o:["현장 취재","재택 근무","자료 복사","광고 영업"],a:0,e:"발로 뛰는 현장 취재는 저널리즘의 기본입니다."},
+  {c:"언론",q:"신문 1면 최상단 가장 중요한 기사를 뜻하는 말은?",o:["톱기사","박스기사","단신","동정"],a:0,e:"1면 머리기사를 흔히 '톱기사'라 부릅니다."},
+  {c:"언론",q:"신문 지면 하단이나 옆에 실리는 상업 광고의 목적은?",o:["신문사 운영 재원 마련","기사 대체","오락","여백 채우기"],a:0,e:"광고는 신문사의 중요한 운영 재원입니다."},
+  {c:"언론",q:"디지털 시대에 신문사가 뉴스를 전하는 새로운 통로가 아닌 것은?",o:["봉화","홈페이지","유튜브","SNS"],a:0,e:"봉화는 옛 통신 수단으로, 디지털 뉴스 통로가 아닙니다."},
+  {c:"센스",q:"80년간 매일신문을 지켜 온 가장 중요한 존재는?",o:["독자","경쟁지","날씨","우연"],a:0,e:"신문을 지탱하는 가장 큰 힘은 언제나 독자입니다."},
+];
+
+/* SPECIAL 문항 삽입 */
+BANK.push(SPECIAL);
+
+/* ── 게임 상태 ── */
+const PLAY_COUNT = 15;
+const STORE_KEY = "maeil80_seen_v1";
+let quiz = [];       // 이번 판 15문제
+let idx = 0;
+let score = 0;
+let answeredThis = false;
+
+const $ = id => document.getElementById(id);
+
+function shuffle(a){
+  const arr = a.slice();
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+
+/* 이미 본 문제를 기억해 다음 판에서 새 문제 우선 노출 */
+function loadSeen(){
+  try{ const s = localStorage.getItem(STORE_KEY); return s? JSON.parse(s):[]; }
+  catch(e){ return []; }
+}
+function saveSeen(list){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(list)); }catch(e){}
+}
+
+function buildQuiz(){
+  // 인덱스 목록(SPECIAL 제외)
+  const specialIndex = BANK.findIndex(x=>x.always);
+  const pool = BANK.map((_,i)=>i).filter(i=>i!==specialIndex);
+
+  let seen = loadSeen();
+  // 남은(안 본) 문제 우선
+  let unseen = pool.filter(i=>!seen.includes(i));
+  if(unseen.length < PLAY_COUNT-1){
+    // 문제은행을 거의 다 봤으면 seen 초기화 후 재순환
+    seen = [];
+    unseen = pool.slice();
+  }
+  const picked = shuffle(unseen).slice(0, PLAY_COUNT-1);
+
+  // 본 것으로 기록
+  const newSeen = seen.concat(picked);
+  saveSeen(newSeen);
+
+  // SPECIAL 문항을 랜덤 위치에 삽입
+  let order = picked.slice();
+  const insertAt = Math.floor(Math.random()*(order.length+1));
+  order.splice(insertAt, 0, specialIndex);
+
+  // 각 문항의 보기 순서도 셔플 (정답 인덱스 추적)
+  quiz = order.map(i=>{
+    const item = BANK[i];
+    const optObjs = item.o.map((text,k)=>({text, correct: item.as? item.as.includes(k) : k===item.a}));
+    const shuffled = shuffle(optObjs);
+    return { c:item.c, q:item.q, e:item.e, opts:shuffled, special: !!item.always };
+  });
+}
+
+function startQuiz(){
+  buildQuiz();
+  idx = 0; score = 0;
+  $("screenIntro").style.display="none";
+  $("screenResult").style.display="none";
+  $("screenQuiz").style.display="block";
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answeredThis = false;
+  const item = quiz[idx];
+  $("qCount").textContent = `${idx+1} / ${PLAY_COUNT}`;
+  $("scorePill").textContent = `${score}점`;
+  $("progressFill").style.width = `${(idx/PLAY_COUNT)*100}%`;
+
+  const cat = $("qCat");
+  cat.textContent = item.special ? "★ 스페셜" : item.c;
+  cat.className = "q-cat" + (item.special ? " special" : "");
+
+  $("qText").textContent = item.q;
+
+  const marks = ["A","B","C","D","E"];
+  const box = $("opts");
+  box.innerHTML = "";
+  item.opts.forEach((o,k)=>{
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = `<span class="mark">${marks[k]}</span><span>${o.text}</span>`;
+    btn.onclick = ()=>choose(k, btn);
+    box.appendChild(btn);
+  });
+
+  $("explain").className = "explain";
+  $("explain").innerHTML = "";
+  $("nextWrap").className = "next-wrap";
+  $("nextBtn").textContent = (idx===PLAY_COUNT-1) ? "결과 보기 ›" : "다음 문제 ›";
+}
+
+function choose(k, btn){
+  if(answeredThis) return;
+  answeredThis = true;
+  const item = quiz[idx];
+  const chosen = item.opts[k];
+  const allBtns = $("opts").querySelectorAll(".opt");
+
+  allBtns.forEach((b,bi)=>{
+    b.classList.add("disabled");
+    b.onclick = null;
+    if(item.opts[bi].correct){ b.classList.add("correct"); }
+    else { b.classList.add("dim"); }
+  });
+
+  if(chosen.correct){
+    score++;
+    btn.classList.remove("dim");
+    btn.classList.add("correct");
+  }else{
+    btn.classList.remove("dim");
+    btn.classList.add("wrong");
+  }
+
+  $("scorePill").textContent = `${score}점`;
+
+  const ex = $("explain");
+  const head = chosen.correct ? "✅ 정답입니다!" : "❌ 아쉬워요";
+  ex.innerHTML = `<b>${head}</b><br>${item.e}`;
+  ex.className = "explain show";
+  $("nextWrap").className = "next-wrap show";
+}
+
+function nextQuestion(){
+  if(idx < PLAY_COUNT-1){
+    idx++;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }else{
+    showResult();
+  }
+}
+
+function showResult(){
+  $("progressFill").style.width = "100%";
+  $("screenQuiz").style.display="none";
+  $("screenResult").style.display="block";
+
+  $("resScore").innerHTML = `${score}<small>/${PLAY_COUNT}</small>`;
+
+  const pct = score/PLAY_COUNT;
+  let stars, title, desc;
+  if(pct >= 0.93){ stars="★★★★★"; title="매일신문 명예기자 👔"; desc="80년 역사를 꿰뚫는 당신, 논설위원실로 모십니다!"; }
+  else if(pct >= 0.73){ stars="★★★★☆"; title="베테랑 데스크 📰"; desc="상당한 내공! 대구·경북 소식통이 분명합니다."; }
+  else if(pct >= 0.53){ stars="★★★☆☆"; title="열혈 애독자 ☕"; desc="꾸준한 독자시군요. 조금만 더 파면 전문가!"; }
+  else if(pct >= 0.33){ stars="★★☆☆☆"; title="신입 수습기자 ✏️"; desc="이제 시작! 매일신문과 더 친해져 봐요."; }
+  else{ stars="★☆☆☆☆"; title="가판대 첫 방문 🗞️"; desc="괜찮아요. 오늘부터 매일 한 걸음씩!"; }
+
+  $("resStars").textContent = stars;
+  $("resTitle").textContent = title;
+  $("resDesc").textContent = desc;
+
+  // 결과 이모지 블록
+  let blocks = "";
+  quiz.forEach(()=>{}); // placeholder
+  // 정답/오답을 다시 계산할 수 없으니 점수 기반 블록
+  for(let i=0;i<PLAY_COUNT;i++){
+    blocks += (i<score) ? "🟩" : "⬜";
+  }
+  $("resEmoji").textContent = blocks;
+}
+
+function shareResult(){
+  const pct = Math.round((score/PLAY_COUNT)*100);
+  let blocks="";
+  for(let i=0;i<PLAY_COUNT;i++){ blocks += (i<score)?"🟩":"⬜"; }
+  const text =
+`📰 매일신문 창간 80주년 퀴즈
+내 점수: ${score}/${PLAY_COUNT} (${pct}점)
+${blocks}
+1946~2026, 당신도 도전해보세요!`;
+
+  if(navigator.share){
+    navigator.share({ title:"매일신문 80주년 퀴즈", text }).catch(()=>{});
+  }else{
+    navigator.clipboard.writeText(text).then(()=>{
+      alert("결과가 복사되었습니다! 붙여넣기로 공유하세요 📋");
+    }).catch(()=>{
+      prompt("아래 내용을 복사하세요:", text);
+    });
+  }
+}
+
+function restart(){
+  $("screenResult").style.display="none";
+  $("screenIntro").style.display="block";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+</script>
+</body>
+</html>
