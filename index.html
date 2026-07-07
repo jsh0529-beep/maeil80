@@ -297,6 +297,13 @@ const SPECIAL = {
   e:"공식 정답은 <b>장성혁</b>! 이견은 접수하지 않습니다 😎 (창간 80주년 특별 문항)"
 };
 
+const SPECIAL2 = {
+  c:"스페셜", q:"매일신문 유튜브를 85만 구독까지 끌어올리는 데 중추적인 역할을 한 부서는?",
+  o:["N콘텐츠본부","광고국","총무국","독자서비스국"],
+  as:[0], always:true,
+  e:"정답은 <b>N콘텐츠본부</b>! 디지털·영상 콘텐츠 기획과 제작으로 매일신문 유튜브 성장을 이끈 핵심 부서입니다. 📈"
+};
+
 const BANK = [
   // ── 매일신문 역사 ──
   {c:"역사",q:"매일신문은 몇 년에 창간되었나요?",o:["1946년","1920년","1960년","1988년"],a:0,e:"1946년 3월 1일 '남선경제신문'으로 창간했습니다. 2026년이 창간 80주년입니다."},
@@ -410,6 +417,7 @@ const BANK = [
 
 /* SPECIAL 문항 삽입 */
 BANK.push(SPECIAL);
+BANK.push(SPECIAL2);
 
 /* ── 게임 상태 ── */
 const PLAY_COUNT = 15;
@@ -440,28 +448,31 @@ function saveSeen(list){
 }
 
 function buildQuiz(){
-  // 인덱스 목록(SPECIAL 제외)
-  const specialIndex = BANK.findIndex(x=>x.always);
-  const pool = BANK.map((_,i)=>i).filter(i=>i!==specialIndex);
+  // 고정(always) 문항 인덱스 전부 수집
+  const specialIndexes = BANK.map((x,i)=>x.always?i:-1).filter(i=>i>=0);
+  const pool = BANK.map((_,i)=>i).filter(i=>!specialIndexes.includes(i));
+  const randCount = PLAY_COUNT - specialIndexes.length;
 
   let seen = loadSeen();
   // 남은(안 본) 문제 우선
   let unseen = pool.filter(i=>!seen.includes(i));
-  if(unseen.length < PLAY_COUNT-1){
+  if(unseen.length < randCount){
     // 문제은행을 거의 다 봤으면 seen 초기화 후 재순환
     seen = [];
     unseen = pool.slice();
   }
-  const picked = shuffle(unseen).slice(0, PLAY_COUNT-1);
+  const picked = shuffle(unseen).slice(0, randCount);
 
   // 본 것으로 기록
   const newSeen = seen.concat(picked);
   saveSeen(newSeen);
 
-  // SPECIAL 문항을 랜덤 위치에 삽입
+  // 고정 문항들을 랜덤 위치에 하나씩 삽입
   let order = picked.slice();
-  const insertAt = Math.floor(Math.random()*(order.length+1));
-  order.splice(insertAt, 0, specialIndex);
+  shuffle(specialIndexes).forEach(si=>{
+    const insertAt = Math.floor(Math.random()*(order.length+1));
+    order.splice(insertAt, 0, si);
+  });
 
   // 각 문항의 보기 순서도 셔플 (정답 인덱스 추적)
   quiz = order.map(i=>{
